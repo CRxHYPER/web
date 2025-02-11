@@ -1,0 +1,326 @@
+@import url(https://fonts.googleapis.com/css2?family=Aboreto&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap);
+body{
+    font-family: poppins;
+    font-size: 16px;
+    margin: 0;
+    background-color: #4f8b69;
+}
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    list-style: none;    
+}
+:root{
+    --border-color: #fff5;
+    --w-image: 500px;
+    --calcu: calc(3/2);   
+}
+
+header{
+    display: grid;
+    grid-template-columns: 80px 1fr calc(var(--w-image) * var(--calcu));
+    grid-template-rows: 80px;
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid var(--border-color);
+}
+header .logo img{
+    width: 80%;
+}
+header .logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+header nav a{
+    color: #333333;
+    font-weight: 400;
+    transition: 0.5s;
+}
+header nav a:hover{
+    color: black;    
+}
+header nav ul{
+    height: 100%;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    gap: 30px;
+    padding-right: 30px;
+}
+header nav ul li{
+    transition: 0.5s;
+    text-shadow: 0px 10px 20px #313131;
+}
+header nav ul li:hover{
+    transform: scale(1.3);
+}
+header nav{
+    border-left: 1px solid var(--border-color);
+}
+.carousel{
+    margin-top: -80px;
+    width:  100%;
+    height: 100vh;
+    overflow: hidden;
+
+}
+.carousel .list{
+    height: 100%;
+    position: relative;
+}
+.carousel .list::before{
+    content: '';
+    position: absolute;
+    width: var(--w-image);
+    height: 100%;
+    top: 0;
+    left: calc(100% - calc( var(--w-image) * var(--calcu)));
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    z-index: 10;
+    pointer-events: none;
+}
+.carousel .list::after{
+    content: '';
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    background-color: rgb(212, 63, 63);
+    width: 400px;
+    height: 350px;
+    z-index: 10;
+    pointer-events: none;
+    border-radius: 90px 90px 230px 230px;
+    filter: blur(200px);
+    opacity: .7;
+}
+.carousel .list .item{
+    top: 0;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+.carousel .list .item .image{
+    width: var(--w-image);
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: calc(100% - calc( var(--w-image) * var(--calcu)));
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    font-weight: 500;
+}
+.carousel .list .item .image img{
+    width: 77%;
+    margin-bottom: 20px;
+    filter: drop-shadow(0px 50px 20px #a4464699);
+
+}
+.carousel .list .item .image figcaption{
+    font-family: 'Aboreto';
+    font-weight: 600;
+    size: 3em;
+    text-align: right;
+    margin-bottom: 30px;
+    width: 70%;
+}
+.carousel .list .item .main-content{
+    height: 100%;
+    display: grid;
+    grid-template-columns: calc(100% - calc( var(--w-image) * var(--calcu)));
+    cursor: default;
+}
+.carousel .list .item .main-content .content{
+    padding: 150px 20px 20px 80px;
+}
+.carousel .list .item .main-content .content h2{
+    font-size: 5em;
+    font-family: 'Aboreto';
+}
+.carousel .list .item .main-content .content .price{
+    font-size: 3em;
+    font-family: 'Aboreto';
+    margin-top: 20px;
+}
+.carousel .list .item .main-content .content .addToCart{
+    background-color: #4f8b69;
+    color: #fff;
+    padding: 10px 30px;
+    font-family: 'poppins';
+    font-size: large;
+    font-weight: 500;
+    border-radius: 35px;
+    border: none;
+    margin-top: 25px;
+    transition: 0.3s ease-in-out;
+}
+.carousel .list .item .main-content .content .addToCart:hover{
+    background-color: #fff;
+    color: #4f8b69;
+    cursor: pointer;
+    box-shadow: 0px 5px 10px #3b3b3b;
+    transform: matrix3d(1.1, 0, 0, 0, 0, 1.1, 0, 0, 0, 0, 1.1, 0, 0, 0, 0, 1);
+}
+.carousel .list .item .main-content .content .addToCart:active{
+    transform: scale(0.7);
+    
+}
+
+.arrow{
+    position: absolute;
+    bottom: 20px;
+    width: calc(100% - calc( var(--w-image) * var(--calcu)));
+    display:  grid;
+    padding-right: 6px;
+    grid-template-columns: repeat(2, 50px);
+    grid-template-rows: 50px;
+    justify-content: end;
+    gap: 20px;
+}
+.arrow button{
+    background-color: transparent;
+    border: 1px solid  #fff5;
+    color: #fff;
+    font-family: monospace;
+    font-size: large;
+    font-weight: bold;
+    line-height: 0;
+    box-shadow: 0px 10px 30px #3b3b3b;
+    border-radius: 40%;
+    cursor: pointer;
+    z-index: 12;
+    transition: 0.3s ease-in-out;
+}
+.arrow button:hover{
+    background-color: #cac9c9;
+    color: #367351;
+    transform: scale3d(1.2,1.2,1.2);
+}
+.arrow button:active{
+    transform: scale(0.7);
+}
+.carousel .list .item{
+    display: none;
+}
+.carousel .list .item.active,.carousel .list .item.other_1,.carousel .list .item.other_2{
+    display: block;
+}
+.carousel .list .item.active{
+    z-index: 2;
+}
+.carousel .list .item.item.other_1,.carousel .list .item.other_2{
+    pointer-events: none;
+}
+.carousel .list .item.active .main-content{
+    animation: show 1s ease-in-out 1 forwards;
+}
+@keyframes show{
+  from{
+    clip-path: circle(0% at 70% 50%);
+  }
+  to{
+    clip-path: circle(100% at 70% 50%);
+  }
+}
+.next .item.item.other_1{
+    z-index: 1;
+}
+.next .item .image img , 
+.next .item .image figcaption{
+    animation: effectnext .5s ease-in-out 1 forwards;
+}
+@keyframes effectnext{
+    from{
+        transform: translateX(calc(var(--transform-from)));
+    }
+    to{
+        transform: translateX(calc(var(--transform-from) - var(--w-image)));
+    }
+    
+}
+.next .item.active .image{
+    --transform-from: var(--w-image);
+}
+.next .item.other_1 .image{
+    z-index: 3;
+    --transform-from: 0px;
+    overflow: hidden;
+
+}
+.next .item.other_2 .image{
+    z-index: 3;
+    --transform-from: calc(var(--w-image) * 2);
+
+}
+/*preve*/
+.prev .list .item .image img,
+.prev .list .item .image figcaption {
+    animation: effectprev 0.5s ease-in-out 1 forwards;
+}
+
+@keyframes effectprev {
+    from {
+        transform: translateX(calc(var(--transform-from)));
+    }
+    to {
+        transform: translateX(calc(var(--transform-from) + var(--w-image)));
+    }
+}
+
+.prev .list .item.active .image {
+    --transform-from: calc(var(--w-image) * -1);
+    overflow: hidden;
+}
+
+.prev .list .item.other_1 .image {
+    z-index: 3;
+    --transform-from: 0px;
+}
+
+.prev .list .item.other_2 .image {
+    z-index: 3;
+    --transform-from: calc(var(--w-image));
+}
+.prev .list .item.other_2 .main-content{
+    opacity: 0px;
+}
+@media screen and (max-width: 1024px) {
+    :root{
+       --calcu: 1;
+       --w-image: 400px;
+    }
+    .carousel .list .item .main-content .content h2{
+        font-size: 2.7em;
+    }
+}
+@media screen and (max-width: 768px) {
+    .carousel .list .item .image{
+        width: 100%;
+        left: 0px;
+        text-align: center;
+    }
+    .carousel .list .item .image img{
+        padding-bottom: 0px;
+    }  
+    .carousel .list .item .image figcaption{
+        color: #fff;
+        text-align: center;
+        padding-bottom: 40px;
+        width: 100%;
+    }    
+    .carousel .list .item .main-content .content{
+        display: none;
+    }
+    .arrow{
+        left: 50%;
+        justify-content: center;
+    }
+}
